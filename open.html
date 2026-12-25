@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A letter for you</title>
+<meta name="description" content="There’s a letter inside. Hold the seal to open it.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="A letter for you">
+<meta property="og:description" content="There’s a letter inside. Hold the seal to open it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://the-letter-for-you.vercel.app/l">
+<meta property="og:image" content="https://the-letter-for-you.vercel.app/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sealed envelope marked “For you”, beside a red rose in front of the moon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1a1027">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7d8c2'/%3E%3Cpath d='M16 6c5 0 9 3 9 8 0 6-5 10-9 12-4-2-9-6-9-12 0-5 4-8 9-8z' fill='%23c0122f'/%3E%3Cpath d='M11 13c1-3 9-3 10 0s-7 5-7 2 5-3 5-1' fill='none' stroke='%233d0212' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Caveat:wght@500&family=Kalam&family=Petit+Formal+Script&family=Rosarivo:ital@0;1&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+</head>
+<body data-view="loading">
+
+<div id="stage" aria-hidden="true"></div>
+
+<!-- Opening one -->
+<section id="play" aria-live="polite">
+  <div id="sealed">
+    <p id="sealedTop"></p>
+    <div id="envelope">
+      <div class="back"></div>
+      <div class="flap"><i></i></div>
+      <div class="slip"></div>
+      <div class="front"></div>
+      <p id="address"></p>
+      <button type="button" id="seal" aria-label="Break the seal and open the letter">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <path id="wax" d="M61 7c11-2 17 6 27 10 10 5 19 9 21 20 2 10-2 15 0 25 2 11 0 20-9 27-8 7-13 6-22 14-8 7-16 11-26 7-9-3-13-1-23-5-11-5-16-12-17-23-1-9-6-13-6-23 1-11 8-14 12-24 4-9 8-17 18-20 9-3 15-6 25-8z"/>
+            <clipPath id="left"><path d="M0 0H63L55 28 66 47 53 66 64 88 57 120H0z"/></clipPath>
+            <clipPath id="right"><path d="M120 0H63L55 28 66 47 53 66 64 88 57 120h63z"/></clipPath>
+          </defs>
+          <g class="half l" clip-path="url(#left)"><use href="#wax" class="w0"/><circle cx="60" cy="60" r="37" class="w1"/><circle cx="59" cy="58.500" r="35" class="w2"/><text x="60" y="76" class="mono"></text></g>
+          <g class="half r" clip-path="url(#right)"><use href="#wax" class="w0"/><circle cx="60" cy="60" r="37" class="w1"/><circle cx="59" cy="58.500" r="35" class="w2"/><text x="60" y="76" class="mono"></text></g>
+          <circle id="ring" cx="60" cy="60" r="56" pathLength="1"/>
+        </svg>
+      </button>
+    </div>
+    <p id="hint"></p>
+    <form id="ask" hidden>
+      <label for="reply" id="askText"></label>
+      <div><input id="reply" aria-describedby="askNo" autocomplete="off" maxlength="60"><button type="submit">Unlock</button></div>
+      <p id="askNo" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="letterView">
+    <article id="paper" tabindex="0"><p id="dear"></p><div id="words"></div><p id="sign"></p></article>
+    <button type="button" id="turn">Turn it into a rose</button>
+  </div>
+
+  <div id="note"><p></p></div>
+
+  <div id="hud"><p id="hudText"></p><button type="button" id="pull"></button></div>
+
+  <div id="end">
+    <p id="closing"></p>
+    <p id="closingFrom"></p>
+    <div class="row">
+      <a id="ourSong" class="line" target="_blank" rel="noopener noreferrer" hidden>Play our song</a>
+      <button type="button" id="again" class="line">Read the letter again</button>
+    </div>
+  </div>
+</section>
+
+<button type="button" id="mute" aria-pressed="false" aria-label="Mute the music">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5m0-5l-5 5"/></svg>
+</button>
+
+<section id="broken"><h1 id="brokenTitle"></h1><p id="brokenText"></p><button type="button" id="retry" hidden>Try again</button></section>
+
+<noscript><p style="padding:2rem">This letter needs JavaScript to open.</p></noscript>
+<script type="module" src="open.js"></script>
+</body>
+</html>

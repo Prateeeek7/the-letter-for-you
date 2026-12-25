@@ -1,0 +1,5 @@
+.vercel
+.write-address
+.DS_Store
+node_modules
+.env*

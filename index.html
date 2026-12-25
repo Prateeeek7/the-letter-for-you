@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TheLetterForYou: send a letter that turns into a flower</title>
+<script>
+  // Messages open on their own page. The first links pointed here, so pass those on.
+  var OPENER = /^(localhost|127\.)/.test(location.hostname) ? 'open.html' : 'l';
+  (window.onhashchange = function () {
+    if (/^#([rk]\.|[A-Za-z0-9]{10,}$)/.test(location.hash)) location.replace(OPENER + location.hash);
+  })();
+</script>
+<meta name="description" content="Write a letter to someone you love. It arrives sealed, then turns into a flower with a note on every petal. Free, no sign-up.">
+<link rel="canonical" href="https://the-letter-for-you.vercel.app/">
+<meta property="og:title" content="TheLetterForYou">
+<meta property="og:description" content="Write a letter to someone you love. It arrives sealed, then turns into a flower.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://the-letter-for-you.vercel.app/">
+<meta property="og:image" content="https://the-letter-for-you.vercel.app/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sealed envelope marked “For you”, beside a red rose in front of the moon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1a1027">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7d8c2'/%3E%3Cpath d='M16 6c5 0 9 3 9 8 0 6-5 10-9 12-4-2-9-6-9-12 0-5 4-8 9-8z' fill='%23c0122f'/%3E%3Cpath d='M11 13c1-3 9-3 10 0s-7 5-7 2 5-3 5-1' fill='none' stroke='%233d0212' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Caveat:wght@500&family=Kalam&family=Petit+Formal+Script&family=Rosarivo:ital@0;1&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+</head>
+<body data-view="compose">
+
+<div id="stage" aria-hidden="true"></div>
+
+<!-- Writing one -->
+<main id="compose">
+  <form id="form" autocomplete="off" novalidate>
+    <header>
+      <h1>Send a flower they’ll open</h1>
+      <p>Your letter arrives sealed. It turns into a flower, with a note on every petal you choose. Free, no sign-up.</p>
+    </header>
+
+    <fieldset>
+      <legend>What do you want to say?</legend>
+      <p>This picks a flower, a sky and a song to match. Change any of it below.</p>
+      <div id="moods" class="seg"></div>
+    </fieldset>
+
+    <div class="pair">
+      <label for="to">Who it’s for <input id="to" maxlength="30" placeholder="Their name"></label>
+      <label for="from">From <input id="from" maxlength="30" placeholder="Your name"></label>
+    </div>
+
+    <div>
+      <label for="letter">Your letter
+        <textarea id="letter" rows="8" maxlength="1500" placeholder="Say it the way you’d say it to them."></textarea>
+      </label>
+      <button type="button" id="starter" class="quiet">Give me a start</button>
+    </div>
+
+    <fieldset>
+      <legend>Notes on the petals</legend>
+      <p>They pull a petal, and a note is written on it. Small true things work best.</p>
+      <ol id="notes"></ol>
+      <button type="button" id="addNote" class="quiet">Add a petal</button>
+    </fieldset>
+
+    <div class="pair">
+      <label for="stars">Written in the stars <input id="stars" maxlength="24" placeholder="Their name"></label>
+      <label for="close">Last line, under the stars <input id="close" maxlength="120"></label>
+    </div>
+
+    <h2>Make it yours</h2>
+
+    <fieldset>
+      <legend>Flower</legend>
+      <div id="flowers" class="seg"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Colour</legend>
+      <div id="colors"></div>
+      <p id="meaning"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Background</legend>
+      <div id="scenes"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Music</legend>
+      <div id="tunes" class="seg"></div>
+      <button type="button" id="listen" class="quiet">Listen</button>
+      <label for="song">Your song together, if you have one <input id="song" type="url" inputmode="url" maxlength="300" placeholder="Paste a Spotify, YouTube or Apple Music link"></label>
+      <p>They get a button to play it at the end.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Handwriting</legend>
+      <div id="hands" class="seg"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Envelope and seal</legend>
+      <div class="post">
+        <div id="mini" aria-hidden="true"><i></i><b></b></div>
+        <div><div id="papers" class="dots"></div><div id="stamps" class="seg"></div></div>
+      </div>
+    </fieldset>
+    <button type="button" id="shuffle" class="line">Surprise me with a look</button>
+
+    <div class="extra">
+      <label class="switch"><input type="checkbox" id="lockOn"><span>Lock it with a question only they can answer</span></label>
+      <div id="lockBox" class="pair" hidden>
+        <label for="question">Question <input id="question" maxlength="100" placeholder="Where did we first meet?"></label>
+        <label for="answer">Answer <input id="answer" maxlength="60" placeholder="Capitals don’t matter"></label>
+      </div>
+      <label class="switch"><input type="checkbox" id="untilOn"><span>Keep it sealed until a certain day</span></label>
+      <div id="untilBox" hidden>
+        <label for="until">Opens on <input id="until" type="datetime-local"></label>
+      </div>
+    </div>
+
+    <p id="problem" role="alert"></p>
+    <div class="go">
+      <button type="submit" id="make">Seal it and get the link</button>
+      <button type="button" id="preview" class="quiet">See it as they will</button>
+    </div>
+  </form>
+</main>
+
+<!-- The link -->
+<dialog id="done" aria-labelledby="doneTitle">
+  <h2 id="doneTitle"></h2>
+  <p id="doneNote"></p>
+  <input id="link" readonly aria-label="Link to your flower">
+  <div class="row">
+    <button type="button" id="copy">Copy link</button>
+    <button type="button" id="share" class="line">Share</button>
+    <a id="whatsapp" class="line" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <button type="button" id="closeDone" class="quiet">Back to the letter</button>
+</dialog>
+
+<dialog id="previewBox" aria-label="Preview"><button type="button" id="exit">Back to writing</button></dialog>
+
+<script type="module" src="write.js"></script>
+</body>
+</html>
